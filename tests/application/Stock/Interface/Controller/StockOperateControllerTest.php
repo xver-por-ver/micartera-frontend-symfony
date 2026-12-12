@@ -58,6 +58,22 @@ class StockOperateControllerTest extends ApplicationTestCase
         $this->assertSelectorTextContains('.flash-error', self::$translator->trans('csvInvalidColumnCount', ['row' => 1, 'expected' => 6, 'got' => 1]));
     }
 
+    public function testFromCsvRejectsMoreThanTenThousandRows(): void
+    {
+        $filePath = '/tmp/micartera-too-many-rows.csv';
+        file_put_contents($filePath, str_repeat("invalid\n", 10001));
+
+        $this->client->loginUser(self::getAuthUser());
+        $crawler = $this->client->request('GET', '/en_GB/stockoperate/import');
+        $form = $crawler->selectButton('stock_operate_import[upload]')->form();
+        $this->client->submit($form, [
+            'stock_operate_import[csv]' => new UploadedFile($filePath, 'micartera.csv', 'text/csv', null, true),
+        ]);
+
+        $this->assertSelectorTextContains('.flash-error', self::$translator->trans('csvTooManyRows', ['maximum' => 10000]));
+        unlink($filePath);
+    }
+
     public function testFromCsv(): void
     {
         // Create temp file

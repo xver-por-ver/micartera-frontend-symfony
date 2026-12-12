@@ -169,6 +169,15 @@ final class StockOperateController extends AbstractController
                     );
                 }
 
+                $rowCount = 0;
+                while (is_array(fgetcsv($fp, null, ',', '"', '\\'))) {
+                    if (++$rowCount > 10000) {
+                        fclose($fp);
+                        throw new DomainViolationException(new TranslatableMessage('csvTooManyRows', ['maximum' => 10000]));
+                    }
+                }
+                rewind($fp);
+
                 /** @psalm-suppress PossiblyNullReference */
                 $userIdentifier = $this->getUser()->getUserIdentifier();
                 $command = new StockOperationImportCommand($acquisitionPersistence, $liquidationPersistence, $movementPersistence, $accountPersistence, $stockPersistence);
