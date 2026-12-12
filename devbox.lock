@@ -5,41 +5,41 @@
       "last_modified": "2026-11-02T01:28:21Z",
       "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc?lastModified=1793582901&narHash=sha256-WDValiY9se78X2Wh7aWWaq%2Fc7HN29U555%2BOKbHEzYrw%3D"
     },
-    "php85Extensions.opentelemetry@1.4.2": {
-      "last_modified": "2026-11-02T01:28:21Z",
-      "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc#php85Extensions.opentelemetry",
+    "php85Extensions.opentelemetry@1.5.0": {
+      "last_modified": "2026-12-10T05:00:50Z",
+      "resolved": "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824#php85Extensions.opentelemetry",
       "source": "devbox-search",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/h4pig3lgzi5klqzci0584m97r06yffl5-php-opentelemetry-1.4.2",
+              "path": "/nix/store/hqkl21z4v6q85dzmwkaggjhgj17jjj21-php-opentelemetry-1.5.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/h4pig3lgzi5klqzci0584m97r06yffl5-php-opentelemetry-1.4.2"
+          "store_path": "/nix/store/hqkl21z4v6q85dzmwkaggjhgj17jjj21-php-opentelemetry-1.5.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/w3p15245nqzmfx8sql6w8h4znhmlgnmf-php-opentelemetry-1.4.2",
+              "path": "/nix/store/5svfnvffpd5dsq3pfk2mz8q2m0z65xkk-php-opentelemetry-1.5.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/w3p15245nqzmfx8sql6w8h4znhmlgnmf-php-opentelemetry-1.4.2"
+          "store_path": "/nix/store/5svfnvffpd5dsq3pfk2mz8q2m0z65xkk-php-opentelemetry-1.5.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/83dkshgqfv9yj7ci5m5xkydz5bvxqhb9-php-opentelemetry-1.4.2",
+              "path": "/nix/store/4g32aw1bflhvw6ymxi3lxwxm87q2yifj-php-opentelemetry-1.5.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/83dkshgqfv9yj7ci5m5xkydz5bvxqhb9-php-opentelemetry-1.4.2"
+          "store_path": "/nix/store/4g32aw1bflhvw6ymxi3lxwxm87q2yifj-php-opentelemetry-1.5.0"
         }
       }
     },
@@ -91,42 +91,42 @@
         }
       }
     },
-    "php@8.5.12": {
-      "last_modified": "2026-11-02T01:28:21Z",
+    "php@8.5.13": {
+      "last_modified": "2026-12-10T05:00:50Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc#php",
+      "resolved": "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824#php",
       "source": "devbox-search",
-      "version": "8.5.12",
+      "version": "8.5.13",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12",
+              "path": "/nix/store/86rlhdda8cym2j15fagyd3kwyn2779qz-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/86rlhdda8cym2j15fagyd3kwyn2779qz-php-with-extensions-8.5.13"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12",
+              "path": "/nix/store/k5js0hmqqck7fkbkc8ka0d3fzgmmrdk8-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/k5js0hmqqck7fkbkc8ka0d3fzgmmrdk8-php-with-extensions-8.5.13"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12",
+              "path": "/nix/store/yy09fhb266wicj85j1k5ny759qdf976i-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/yy09fhb266wicj85j1k5ny759qdf976i-php-with-extensions-8.5.13"
         }
       }
     }
