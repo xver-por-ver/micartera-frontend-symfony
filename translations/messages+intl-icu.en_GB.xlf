@@ -106,6 +106,10 @@
         <source>csvInvalidColumnCount</source>
         <target>Import stoped at row {row}. Expected {expected} columns, got {got}</target>
       </trans-unit>
+      <trans-unit id="csvTooManyRows">
+        <source>csvTooManyRows</source>
+        <target>The CSV file exceeds the maximum of {maximum} rows.</target>
+      </trans-unit>
       <trans-unit id="invalidUploadedFile">
         <source>invalidUploadedFile</source>
         <target>The uploaded file is not valid.</target>

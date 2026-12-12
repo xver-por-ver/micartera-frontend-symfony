@@ -80,10 +80,12 @@ final class StockOperateController extends AbstractController
                 );
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                return
-                    $form->get('refererPage')->getData()
-                    ? $this->redirect((string) $form->get('refererPage')->getData(), Response::HTTP_SEE_OTHER)
-                    : $this->redirectToRoute('stockportfolio_index', [], Response::HTTP_SEE_OTHER);
+                $refererPage = (string) $form->get('refererPage')->getData();
+                if ($this->isLocalPath($refererPage)) {
+                    return $this->redirect($refererPage, Response::HTTP_SEE_OTHER);
+                }
+
+                return $this->redirectToRoute('stockportfolio_index', [], Response::HTTP_SEE_OTHER);
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
@@ -128,10 +130,12 @@ final class StockOperateController extends AbstractController
             }
         }
 
-        return
-            '' != $request->headers->get('referer')
-            ? $this->redirect((string) $request->headers->get('referer'), Response::HTTP_SEE_OTHER)
-            : $this->redirectToRoute($route, [], Response::HTTP_SEE_OTHER);
+        $referer = (string) $request->headers->get('referer');
+        if ($this->isLocalPath($referer)) {
+            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->redirectToRoute($route, [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/import', name: 'import', methods: ['GET', 'POST'])]
@@ -166,6 +170,15 @@ final class StockOperateController extends AbstractController
                         )
                     );
                 }
+
+                $rowCount = 0;
+                while (is_array(fgetcsv($fp, null, ',', '"', '\\'))) {
+                    if (++$rowCount > 10000) {
+                        fclose($fp);
+                        throw new DomainViolationException(new TranslatableMessage('csvTooManyRows', ['maximum' => 10000]));
+                    }
+                }
+                rewind($fp);
 
                 /** @psalm-suppress PossiblyNullReference */
                 $userIdentifier = $this->getUser()->getUserIdentifier();
@@ -211,5 +224,14 @@ final class StockOperateController extends AbstractController
             'form' => $form,
             'title' => $translator->trans('operationsbatchimport'),
         ]);
+    }
+
+    private function isLocalPath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            && !str_starts_with($path, '//')
+            && !str_contains($path, '\\\\')
+            && null === parse_url($path, PHP_URL_SCHEME)
+            && null === parse_url($path, PHP_URL_HOST);
     }
 }

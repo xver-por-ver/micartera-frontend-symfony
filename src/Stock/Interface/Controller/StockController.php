@@ -126,10 +126,12 @@ final class StockController extends AbstractController
                 $command->invoke((string) $formData['code'], (string) $form->get('name')->getData(), new Number($numericStringData->from($form, 'price')));
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                return
-                    $form->get('refererPage')->getData()
-                    ? $this->redirect((string) $form->get('refererPage')->getData(), Response::HTTP_SEE_OTHER)
-                    : $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
+                $refererPage = (string) $form->get('refererPage')->getData();
+                if ($this->isLocalPath($refererPage)) {
+                    return $this->redirect($refererPage, Response::HTTP_SEE_OTHER);
+                }
+
+                return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
@@ -178,9 +180,20 @@ final class StockController extends AbstractController
             }
         }
 
-        return
-            '' != $request->headers->get('referer')
-            ? $this->redirect((string) $request->headers->get('referer'), Response::HTTP_SEE_OTHER)
-            : $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
+        $referer = (string) $request->headers->get('referer');
+        if ($this->isLocalPath($referer)) {
+            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
+    }
+
+    private function isLocalPath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            && !str_starts_with($path, '//')
+            && !str_contains($path, '\\\\')
+            && null === parse_url($path, PHP_URL_SCHEME)
+            && null === parse_url($path, PHP_URL_HOST);
     }
 }

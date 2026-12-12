@@ -8,6 +8,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataMapperInterface;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -43,6 +44,7 @@ final class StockOperateImportType extends AbstractType implements DataMapperInt
                 'label_html' => true,
                 'required' => true,
                 'mapped' => false,
+                'constraints' => [new File(maxSize: '1M')],
             ])
             ->add('upload', SubmitType::class, ['label' => 'import'])
             ->setDataMapper($this)

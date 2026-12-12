@@ -58,6 +58,22 @@ class StockOperateControllerTest extends ApplicationTestCase
         $this->assertSelectorTextContains('.flash-error', self::$translator->trans('csvInvalidColumnCount', ['row' => 1, 'expected' => 6, 'got' => 1]));
     }
 
+    public function testFromCsvRejectsMoreThanTenThousandRows(): void
+    {
+        $filePath = '/tmp/micartera-too-many-rows.csv';
+        file_put_contents($filePath, str_repeat("invalid\n", 10001));
+
+        $this->client->loginUser(self::getAuthUser());
+        $crawler = $this->client->request('GET', '/en_GB/stockoperate/import');
+        $form = $crawler->selectButton('stock_operate_import[upload]')->form();
+        $this->client->submit($form, [
+            'stock_operate_import[csv]' => new UploadedFile($filePath, 'micartera.csv', 'text/csv', null, true),
+        ]);
+
+        $this->assertSelectorTextContains('.flash-error', self::$translator->trans('csvTooManyRows', ['maximum' => 10000]));
+        unlink($filePath);
+    }
+
     public function testFromCsv(): void
     {
         // Create temp file
@@ -197,7 +213,7 @@ class StockOperateControllerTest extends ApplicationTestCase
 
         // test new with referer
         $formFields[$formName . '[datetime]'] = new \DateTime('29 minutes ago', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
-        $referer = 'http://localhost/en_GB/stockportfolio?page=3';
+        $referer = '/en_GB/stockportfolio?page=3';
         $formFields[$formName . '[refererPage]'] = $referer;
         $this->client->submit($form, $formFields);
         $this->assertResponseRedirects($referer, Response::HTTP_SEE_OTHER);
@@ -278,12 +294,20 @@ class StockOperateControllerTest extends ApplicationTestCase
         $values = $form->getValues();
         $values['_token'] = 'BADTOKEN';
         $form->setValues($values);
-        $referer = 'http://localhost/en_GB/stockaccounting?year=' . new \DateTime('now', new \DateTimeZone('UTC'))->format('Y');
+        $referer = '/en_GB/stockaccounting?year=' . new \DateTime('now', new \DateTimeZone('UTC'))->format('Y');
         $this->client->setServerParameter('HTTP_REFERER', $referer);
         $crawler = $this->client->submit($form);
         $this->assertResponseRedirects($referer, Response::HTTP_SEE_OTHER);
         $crawler = $this->client->followRedirect();
         $this->assertSelectorTextContains('.flash-error', self::$translator->trans('invalidFormToken'));
+
+        // external referer must not create an open redirect
+        $values = $form->getValues();
+        $values['_token'] = 'BADTOKEN';
+        $form->setValues($values);
+        $this->client->setServerParameter('HTTP_REFERER', 'https://attacker.example/');
+        $this->client->submit($form);
+        $this->assertResponseRedirects('/en_GB/stockaccounting', Response::HTTP_SEE_OTHER);
 
         // test invalid token and no referer
         $values = $form->getValues();
