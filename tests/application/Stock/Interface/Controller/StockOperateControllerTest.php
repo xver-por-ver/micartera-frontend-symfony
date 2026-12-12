@@ -294,12 +294,20 @@ class StockOperateControllerTest extends ApplicationTestCase
         $values = $form->getValues();
         $values['_token'] = 'BADTOKEN';
         $form->setValues($values);
-        $referer = 'http://localhost/en_GB/stockaccounting?year=' . new \DateTime('now', new \DateTimeZone('UTC'))->format('Y');
+        $referer = '/en_GB/stockaccounting?year=' . new \DateTime('now', new \DateTimeZone('UTC'))->format('Y');
         $this->client->setServerParameter('HTTP_REFERER', $referer);
         $crawler = $this->client->submit($form);
         $this->assertResponseRedirects($referer, Response::HTTP_SEE_OTHER);
         $crawler = $this->client->followRedirect();
         $this->assertSelectorTextContains('.flash-error', self::$translator->trans('invalidFormToken'));
+
+        // external referer must not create an open redirect
+        $values = $form->getValues();
+        $values['_token'] = 'BADTOKEN';
+        $form->setValues($values);
+        $this->client->setServerParameter('HTTP_REFERER', 'https://attacker.example/');
+        $this->client->submit($form);
+        $this->assertResponseRedirects('/en_GB/stockaccounting', Response::HTTP_SEE_OTHER);
 
         // test invalid token and no referer
         $values = $form->getValues();

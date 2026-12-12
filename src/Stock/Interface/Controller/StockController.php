@@ -180,10 +180,12 @@ final class StockController extends AbstractController
             }
         }
 
-        return
-            '' != $request->headers->get('referer')
-            ? $this->redirect((string) $request->headers->get('referer'), Response::HTTP_SEE_OTHER)
-            : $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
+        $referer = (string) $request->headers->get('referer');
+        if ($this->isLocalPath($referer)) {
+            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
     }
 
     private function isLocalPath(string $path): bool
