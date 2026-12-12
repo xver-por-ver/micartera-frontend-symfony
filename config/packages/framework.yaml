@@ -1,10 +1,13 @@
+# yaml-language-server: $schema=../schema.json
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
     http_method_override: true # This allows sending any HTTP request method
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        enabled: true
+        isolate_attributes: true
 
     #esi: true
     #fragments: true
