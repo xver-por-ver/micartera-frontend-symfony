@@ -22,6 +22,19 @@ use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockType;
 #[UsesClass(NumericStringData::class)]
 class StockControllerTest extends ApplicationTestCase
 {
+    public function testIndex(): void
+    {
+        $this->client->loginUser(self::getAuthUser());
+
+        $this->client->request('GET', '/en_GB/stock');
+        $this->assertResponseIsSuccessful();
+        $this->assertRouteSame('stock_list');
+
+        $this->client->request('GET', '/en_GB/stock?page=1');
+        $this->assertResponseIsSuccessful();
+        $this->assertRouteSame('stock_list');
+    }
+
     public function testNewStock(): void
     {
         $this->client->loginUser(self::getAuthUser());
@@ -123,8 +136,9 @@ class StockControllerTest extends ApplicationTestCase
         $values = $form->getValues();
         $values['_token'] = 'BADTOKEN';
         $form->setValues($values);
+        $this->client->setServerParameter('HTTP_REFERER', '/en_GB/stock?page=1');
         $crawler = $this->client->submit($form);
-        $this->assertResponseRedirects('http://localhost/en_GB/stock', Response::HTTP_SEE_OTHER);
+        $this->assertResponseRedirects('/en_GB/stock?page=1', Response::HTTP_SEE_OTHER);
         $crawler = $this->client->followRedirect();
         $this->assertSelectorTextContains('.flash-error', self::$translator->trans('invalidFormToken'));
 
