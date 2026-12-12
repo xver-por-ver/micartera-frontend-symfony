@@ -91,42 +91,42 @@
         }
       }
     },
-    "php@8.5.13": {
+    "php@8.6.0": {
       "last_modified": "2026-12-10T05:00:50Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824#php",
+      "resolved": "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824#php86",
       "source": "devbox-search",
-      "version": "8.5.13",
+      "version": "8.6.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/86rlhdda8cym2j15fagyd3kwyn2779qz-php-with-extensions-8.5.13",
+              "path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/86rlhdda8cym2j15fagyd3kwyn2779qz-php-with-extensions-8.5.13"
+          "store_path": "/nix/store/ddcjzb583x9k213svczlb7k36z21l1xd-php-with-extensions-8.6.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/k5js0hmqqck7fkbkc8ka0d3fzgmmrdk8-php-with-extensions-8.5.13",
+              "path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/k5js0hmqqck7fkbkc8ka0d3fzgmmrdk8-php-with-extensions-8.5.13"
+          "store_path": "/nix/store/pwibw38icbmppcxvdiagg9gf8iwa1b1p-php-with-extensions-8.6.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/yy09fhb266wicj85j1k5ny759qdf976i-php-with-extensions-8.5.13",
+              "path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/yy09fhb266wicj85j1k5ny759qdf976i-php-with-extensions-8.5.13"
+          "store_path": "/nix/store/wdcblk2br7nrzmyl320xr4kp6i84wqi9-php-with-extensions-8.6.0"
         }
       }
     }
