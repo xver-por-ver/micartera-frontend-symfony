@@ -197,7 +197,7 @@ class StockOperateControllerTest extends ApplicationTestCase
 
         // test new with referer
         $formFields[$formName . '[datetime]'] = new \DateTime('29 minutes ago', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
-        $referer = 'http://localhost/en_GB/stockportfolio?page=3';
+        $referer = '/en_GB/stockportfolio?page=3';
         $formFields[$formName . '[refererPage]'] = $referer;
         $this->client->submit($form, $formFields);
         $this->assertResponseRedirects($referer, Response::HTTP_SEE_OTHER);

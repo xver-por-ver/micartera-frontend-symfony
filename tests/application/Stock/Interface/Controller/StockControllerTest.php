@@ -81,6 +81,11 @@ class StockControllerTest extends ApplicationTestCase
         $crawler = $this->client->followRedirect();
         $this->assertSelectorTextContains('.flash-success', self::$translator->trans('actionCompletedSuccessfully'));
 
+        // external referers must not create an open redirect
+        $formFields[$formName . '[refererPage]'] = 'https://attacker.example/';
+        $this->client->submit($form, $formFields);
+        $this->assertResponseRedirects('/en_GB/stock', Response::HTTP_SEE_OTHER);
+
         // submit when no referer
         $formFields[$formName . '[refererPage]'] = '';
         $this->client->submit($form, $formFields);
