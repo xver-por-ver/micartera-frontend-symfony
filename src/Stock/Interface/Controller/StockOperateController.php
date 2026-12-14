@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Xver\PhpAppCoreBundle\Exception\Domain\DomainExceptionTranslator;
@@ -24,6 +25,7 @@ use Xver\MiCartera\Domain\Stock\Domain\StockPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\MovementPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\LiquidationPersistenceInterface;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\NumericStringData;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockOperateImportType;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockOperateType;
@@ -41,7 +43,9 @@ final class StockOperateController extends AbstractController
         AcquisitionPersistenceInterface $acquisitionPersistence,
         LiquidationPersistenceInterface $liquidationPersistence,
         MovementPersistenceInterface $movementPersistence,
-        NumericStringData $numericStringData
+        NumericStringData $numericStringData,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         $formData = [
             'type' => match ((string) $request->attributes->get('type')) {
@@ -80,12 +84,12 @@ final class StockOperateController extends AbstractController
                 );
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                $refererPage = (string) $form->get('refererPage')->getData();
-                if ($this->isLocalPath($refererPage)) {
-                    return $this->redirect($refererPage, Response::HTTP_SEE_OTHER);
-                }
-
-                return $this->redirectToRoute('stockportfolio_index', [], Response::HTTP_SEE_OTHER);
+                return $redirect->redirectLocal(
+                    $router,
+                    (string) $form->get('refererPage')->getData(),
+                    'stockportfolio_index',
+                    ['_locale' => $request->getLocale()]
+                );
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
@@ -97,6 +101,7 @@ final class StockOperateController extends AbstractController
         ]);
     }
 
+    /** @psalm-suppress TaintedRedirect The Referer target is checked by isLocalPath(). */
     #[Route('/{type}', name: 'delete', methods: ['DELETE'])]
     public function operationdelete(
         Request $request,
@@ -104,7 +109,9 @@ final class StockOperateController extends AbstractController
         DomainExceptionTranslator $exceptionTranslator,
         AcquisitionPersistenceInterface $acquisitionPersistence,
         LiquidationPersistenceInterface $liquidationPersistence,
-        MovementPersistenceInterface $movementPersistence
+        MovementPersistenceInterface $movementPersistence,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         $type = match ((string) $request->attributes->get('type')) {
             'acquire' => 0,
@@ -123,19 +130,16 @@ final class StockOperateController extends AbstractController
                 : new LiquidationDeleteCommand($liquidationPersistence, $acquisitionPersistence, $movementPersistence);
                 $command->invoke($id);
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
-
-                return $this->redirectToRoute($route, [], Response::HTTP_SEE_OTHER);
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
         }
 
-        $referer = (string) $request->headers->get('referer');
-        if ($this->isLocalPath($referer)) {
-            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->redirectToRoute($route, [], Response::HTTP_SEE_OTHER);
+        return $redirect->redirectLocal(
+            $router,
+            (string) $request->headers->get('referer'),
+            $route
+        );
     }
 
     #[Route('/import', name: 'import', methods: ['GET', 'POST'])]
@@ -147,7 +151,9 @@ final class StockOperateController extends AbstractController
         StockPersistenceInterface $stockPersistence,
         AcquisitionPersistenceInterface $acquisitionPersistence,
         LiquidationPersistenceInterface $liquidationPersistence,
-        MovementPersistenceInterface $movementPersistence
+        MovementPersistenceInterface $movementPersistence,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         $form = $this->createForm(StockOperateImportType::class);
         $form->handleRequest($request);
@@ -224,14 +230,5 @@ final class StockOperateController extends AbstractController
             'form' => $form,
             'title' => $translator->trans('operationsbatchimport'),
         ]);
-    }
-
-    private function isLocalPath(string $path): bool
-    {
-        return str_starts_with($path, '/')
-            && !str_starts_with($path, '//')
-            && !str_contains($path, '\\\\')
-            && null === parse_url($path, PHP_URL_SCHEME)
-            && null === parse_url($path, PHP_URL_HOST);
     }
 }

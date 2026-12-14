@@ -8,6 +8,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Exception\ResourceNotFoundException;
+use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Xver\MiCartera\Domain\Stock\Application\Command\Dividend\CashDividendCreateCommand;
@@ -20,6 +22,7 @@ use Xver\MiCartera\Domain\Number\Domain\Number;
 use Xver\MiCartera\Domain\Stock\Domain\StockPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\LiquidationPersistenceInterface;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\CashDividendType;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\NumericStringData;
 use Xver\PhpAppCoreBundle\Entity\Domain\EntityNotFoundException;
@@ -40,7 +43,9 @@ final class CashDividendController extends AbstractController
         LiquidationPersistenceInterface $liquidationPersistence,
         AccountPersistenceInterface $accountPersistence,
         StockPersistenceInterface $stockPersistence,
-        NumericStringData $numericStringData
+        NumericStringData $numericStringData,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         $form = $this->createForm(CashDividendType::class, [
             'refererPage' => $request->headers->get('referer', ''),
@@ -67,7 +72,11 @@ final class CashDividendController extends AbstractController
                 );
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                return $this->redirectToPreviousPage($request, (string) $form->get('refererPage')->getData());
+                return $redirect->redirectLocal(
+                    $router,
+                    (string) $form->get('refererPage')->getData(),
+                    'stockportfolio_index'
+                );
             } catch (CashDividendAmountException $exception) {
                 $this->addFlash('error', $exception->getTranslatableMessage()->trans($translator));
             } catch (DomainViolationException $exception) {
@@ -78,43 +87,14 @@ final class CashDividendController extends AbstractController
         return $this->render('stock/dividend/form.html.twig', ['form' => $form, 'stockCode' => $stock]);
     }
 
-    private function redirectToPreviousPage(
-        Request $request,
-        string $referer,
-        string $fallbackRoute = 'stockportfolio_index',
-        array $fallbackParameters = []
-    ): Response {
-        $url = parse_url($referer);
-        if (false === $url) {
-            return $this->redirectToRoute($fallbackRoute, $fallbackParameters, Response::HTTP_SEE_OTHER);
-        }
-
-        $locale = (string) $request->attributes->get('_locale');
-        $expectedOrigin = parse_url($request->getSchemeAndHttpHost());
-        $sameOrigin = !isset($url['host']) || (
-            ($url['scheme'] ?? null) === ($expectedOrigin['scheme'] ?? null)
-            && $url['host'] === ($expectedOrigin['host'] ?? null)
-            && ($url['port'] ?? null) === ($expectedOrigin['port'] ?? null)
-        );
-        $path = $url['path'] ?? '';
-
-        if (
-            $sameOrigin
-            && str_starts_with($path, '/' . $locale . '/')
-            && !str_starts_with($path, '//')
-        ) {
-            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->redirectToRoute($fallbackRoute, $fallbackParameters, Response::HTTP_SEE_OTHER);
-    }
-
     #[Route('/{id}', name: 'delete', methods: ['DELETE'])]
     public function delete(
         string $id,
         Request $request,
         TranslatorInterface $translator,
-        CashDividendPersistenceInterface $cashDividendPersistence
+        CashDividendPersistenceInterface $cashDividendPersistence,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         if (!Uuid::isValid($id)) {
             throw $this->createNotFoundException();
@@ -134,17 +114,10 @@ final class CashDividendController extends AbstractController
         } else {
             new CashDividendDeleteCommand($cashDividendPersistence)->invoke($id);
             $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
-
-            return $this->redirectToPreviousPage(
-                $request,
-                (string) $request->request->get('returnTo', ''),
-                'stock_update',
-                ['id' => $cashDividend->getStock()->getId()]
-            );
         }
 
-        return $this->redirectToPreviousPage(
-            $request,
+        return $redirect->redirectLocal(
+            $router,
             (string) $request->request->get('returnTo', ''),
             'stock_update',
             ['id' => $cashDividend->getStock()->getId()]
@@ -158,7 +131,9 @@ final class CashDividendController extends AbstractController
         TranslatorInterface $translator,
         DomainExceptionTranslator $exceptionTranslator,
         CashDividendPersistenceInterface $cashDividendPersistence,
-        NumericStringData $numericStringData
+        NumericStringData $numericStringData,
+        Redirect $redirect,
+        RouterInterface $router
     ): Response {
         if (!Uuid::isValid($id)) {
             throw $this->createNotFoundException();
@@ -187,8 +162,8 @@ final class CashDividendController extends AbstractController
                 );
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                return $this->redirectToPreviousPage(
-                    $request,
+                return $redirect->redirectLocal(
+                    $router,
                     (string) $form->get('refererPage')->getData(),
                     'stock_update',
                     ['id' => $cashDividend->getStock()->getId()]

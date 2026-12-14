@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Xver\PhpAppCoreBundle\Exception\Domain\DomainExceptionTranslator;
 use Xver\PhpAppCoreBundle\Exception\Domain\DomainViolationException;
@@ -25,8 +26,8 @@ use Xver\MiCartera\Domain\Stock\Application\Query\StockQuery;
 use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\StockPersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionPersistenceInterface;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\NumericStringData;
-use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\NumericStringFormData;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockType;
 
 #[Route('/{_locale<%app.locales%>}/stock', name: 'stock_')]
@@ -107,7 +108,9 @@ final class StockController extends AbstractController
         StockPersistenceInterface $stockPersistence,
         AcquisitionPersistenceInterface $acquisitionPersistence,
         CashDividendPersistenceInterface $cashDividendPersistence,
-        NumericStringData $numericStringData
+        NumericStringData $numericStringData,
+        Redirect $redirect,
+        RouterInterface $router
     ): RedirectResponse|Response {
         $request->isMethod('GET')
             ? $formData = [
@@ -126,12 +129,11 @@ final class StockController extends AbstractController
                 $command->invoke((string) $formData['code'], (string) $form->get('name')->getData(), new Number($numericStringData->from($form, 'price')));
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                $refererPage = (string) $form->get('refererPage')->getData();
-                if ($this->isLocalPath($refererPage)) {
-                    return $this->redirect($refererPage, Response::HTTP_SEE_OTHER);
-                }
-
-                return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
+                return $redirect->redirectLocal(
+                    $router,
+                    (string) $form->get('refererPage')->getData(),
+                    'stock_list'
+                );
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
@@ -162,7 +164,9 @@ final class StockController extends AbstractController
         Request $request,
         TranslatorInterface $translator,
         DomainExceptionTranslator $exceptionTranslator,
-        StockPersistenceInterface $stockPersistence
+        StockPersistenceInterface $stockPersistence,
+        Redirect $redirect,
+        RouterInterface $router
     ): RedirectResponse|Response {
         /** @psalm-var string */
         $id = $request->attributes->get('id');
@@ -174,26 +178,15 @@ final class StockController extends AbstractController
                 $command->invoke($id);
                 $this->addFlash('success', $translator->trans('actionCompletedSuccessfully'));
 
-                return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
             } catch (DomainViolationException $de) {
                 $this->addFlash('error', $exceptionTranslator->getTranslatedException($de, $translator)->getMessage());
             }
         }
 
-        $referer = (string) $request->headers->get('referer');
-        if ($this->isLocalPath($referer)) {
-            return $this->redirect($referer, Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->redirectToRoute('stock_list', [], Response::HTTP_SEE_OTHER);
-    }
-
-    private function isLocalPath(string $path): bool
-    {
-        return str_starts_with($path, '/')
-            && !str_starts_with($path, '//')
-            && !str_contains($path, '\\\\')
-            && null === parse_url($path, PHP_URL_SCHEME)
-            && null === parse_url($path, PHP_URL_HOST);
+        return $redirect->redirectLocal(
+            $router,
+            (string) $request->headers->get('referer'),
+            'stock_list'
+        );
     }
 }

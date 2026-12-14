@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\UsesClass;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\application\ApplicationTestCase;
 use Xver\MiCartera\Domain\Stock\Domain\StockPriceVO;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\StockController;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\NumericStringData;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockType;
@@ -20,6 +21,7 @@ use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockType;
 #[CoversClass(StockController::class)]
 #[CoversClass(StockType::class)]
 #[UsesClass(NumericStringData::class)]
+#[UsesClass(Redirect::class)]
 class StockControllerTest extends ApplicationTestCase
 {
     public function testIndex(): void
