@@ -22,6 +22,7 @@ use Xver\MiCartera\Domain\Exchange\Domain\ExchangePersistenceInterface;
 use Xver\MiCartera\Domain\Stock\Application\Query\StockQuery;
 use Xver\MiCartera\Domain\Stock\Domain\StockPersistenceInterface;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class StockType extends AbstractType implements DataMapperInterface
 {
     private readonly string $accountIdentifier;
@@ -115,7 +116,7 @@ final class StockType extends AbstractType implements DataMapperInterface
     public function mapDataToForms(mixed $viewData, \Traversable $forms): void
     {
         // there is no data yet, so nothing to prepopulate
-        if (null === $viewData || !$forms instanceof \Traversable) {
+        if (null === $viewData) {
             return;
         }
 

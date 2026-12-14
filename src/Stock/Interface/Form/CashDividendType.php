@@ -17,6 +17,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Xver\MiCartera\Domain\Account\Application\Query\AccountQuery;
 use Xver\MiCartera\Domain\Account\Domain\AccountPersistenceInterface;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class CashDividendType extends AbstractType
 {
     public function __construct(

@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Tests\application\ApplicationTestCase;
 use Xver\MiCartera\Domain\Account\Application\Query\AccountQuery;
 use Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountPersistence;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\PhpAuthCoreBundle\Auth\Application\AuthProvider;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\CashDividendController;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\StockAccountingController;
@@ -26,6 +27,7 @@ use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockType;
 #[UsesClass(StockController::class)]
 #[UsesClass(StockType::class)]
 #[UsesClass(StockPortfolioController::class)]
+#[UsesClass(Redirect::class)]
 class CashDividendControllerTest extends ApplicationTestCase
 {
     public function testCreateCashDividendForPortfolioStock(): void

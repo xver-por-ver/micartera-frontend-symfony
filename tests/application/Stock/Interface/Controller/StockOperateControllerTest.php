@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\application\ApplicationTestCase;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountVO;
+use Xver\MiCartera\Frontend\Symfony\Shared\Infrastructure\Http\Redirect;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\StockAccountingController;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\StockController;
 use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Controller\StockOperateController;
@@ -29,6 +30,7 @@ use Xver\MiCartera\Frontend\Symfony\Stock\Interface\Form\StockOperateType;
 #[UsesClass(StockAccountingController::class)]
 #[UsesClass(StockController::class)]
 #[UsesClass(StockPortfolioController::class)]
+#[UsesClass(Redirect::class)]
 class StockOperateControllerTest extends ApplicationTestCase
 {
     public function testFromCsvWithWhiteLineDoesNotThrowException(): void
