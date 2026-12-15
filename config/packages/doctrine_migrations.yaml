@@ -1,5 +1,5 @@
 doctrine_migrations:
     enable_service_migrations: true
     migrations_paths:
-        'DoctrineMigrations': '%kernel.project_dir%/migrations'
+        'DoctrineMigrations': '%kernel.project_dir%/vendor/xver/micartera-domain/migrations'
     enable_profiler: false
