@@ -166,7 +166,7 @@ final class StockOperateController extends AbstractController
                     || UPLOAD_ERR_OK !== $file->getError()
                     || !$file->isValid()
                     || !$file->isFile()
-                    || !in_array($file->getMimeType(), ['text/csv', 'text/plain', 'application/csv'])
+                    || !in_array($file->getMimeType(), ['text/csv', 'text/plain', 'application/csv'], true)
                     || false === ($fp = fopen($file->getRealPath(), 'r'))
                 ) {
                     throw new DomainViolationException(
@@ -192,7 +192,7 @@ final class StockOperateController extends AbstractController
                 $lineNumber = 1;
                 while (is_array($line = fgetcsv($fp, null, ',', '"', '\\'))) {
                     $numCols = count($line);
-                    if (6 != $numCols) {
+                    if (6 !== $numCols) {
                         throw new DomainViolationException(
                             new TranslatableMessage(
                                 'csvInvalidColumnCount',
