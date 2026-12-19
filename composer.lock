@@ -1941,16 +1941,16 @@
         },
         {
             "name": "open-telemetry/opentelemetry-auto-symfony",
-            "version": "1.7.2",
+            "version": "1.7.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/contrib-auto-symfony.git",
-                "reference": "172c67331f2e15b9de2b53df6e033d6d0e6dadc9"
+                "reference": "b5e227e9ea569fb9d918af6fd346f44442560da1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-symfony/zipball/172c67331f2e15b9de2b53df6e033d6d0e6dadc9",
-                "reference": "172c67331f2e15b9de2b53df6e033d6d0e6dadc9",
+                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-symfony/zipball/b5e227e9ea569fb9d918af6fd346f44442560da1",
+                "reference": "b5e227e9ea569fb9d918af6fd346f44442560da1",
                 "shasum": ""
             },
             "require": {
@@ -2003,10 +2003,10 @@
                 "tracing"
             ],
             "support": {
-                "source": "https://github.com/opentelemetry-php/contrib-auto-symfony/tree/1.7.2"
+                "source": "https://github.com/opentelemetry-php/contrib-auto-symfony/tree/1.7.3"
             },
-            "time": "2026-12-10T23:34:48+00:00",
-            "published-time": "2026-12-10T23:41:11+00:00"
+            "time": "2026-12-19T11:01:30+00:00",
+            "published-time": "2026-12-19T11:13:12+00:00"
         },
         {
             "name": "open-telemetry/sdk",
