@@ -1,4 +1,5 @@
 {
+    "name": "micartera-frontend-symfony",
     "type": "module",
     "devDependencies": {
         "@babel/core": "^8.0.0",
