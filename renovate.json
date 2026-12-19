@@ -5,5 +5,12 @@
   ],
   "lockFileMaintenance": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Allow Composer to update root dependencies",
+      "matchManagers": ["composer"],
+      "postUpdateOptions": ["composerWithAll"]
+    }
+  ]
 }
