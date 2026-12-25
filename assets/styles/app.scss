@@ -1,3 +1,4 @@
+@use 'sass:meta';
 @use 'mixins';
 @use 'fontawesome/fontawesome';
 @use 'fontawesome/solid';
@@ -518,3 +519,5 @@ h2 {
         transition-duration: .01ms !important;
     }
 }
+
+@include meta.load-css('redesign');
