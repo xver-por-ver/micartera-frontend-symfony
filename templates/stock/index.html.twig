@@ -17,12 +17,12 @@
     </div>
 
     {% if stocks.getHasPrevPage() and stocks.getPage() > 0 %}
-    <a href="{{ path('stock_list') }}?page={{ stocks.getPage()-1 }}" class="actionItem">{{ 'previousPage' | trans }}</a>
+    <a href="{{ path('stock_list', {code: codeFilter, name: nameFilter, page: stocks.getPage()-1}) }}" class="actionItem">{{ 'previousPage' | trans }}</a>
     {% else %}
     <span class="disabledItem">{{ 'previousPage' | trans }}</span>
     {% endif %}
     {% if stocks.getHasNextPage() %}
-    <a href="{{ path('stock_list') }}?page={{ stocks.getPage()+1 }}" class="actionItem">{{ 'nextPage' | trans }}</a>
+    <a href="{{ path('stock_list', {code: codeFilter, name: nameFilter, page: stocks.getPage()+1}) }}" class="actionItem">{{ 'nextPage' | trans }}</a>
     {% else %}
     <span class="disabledItem">{{ 'nextPage' | trans }}</span>
     {% endif %}
@@ -50,11 +50,25 @@
     <table class="stockListTable" aria-describedby="listocks">
         <thead>
             <tr>
-                <th scope="col">{{ 'code' | trans }}</th>
+                <th scope="col">
+                    <form id="stock-filter-form" method="get" action="{{ path('stock_list') }}">
+                        <div class="stockFilterInput">
+                            <input id="stock-code-filter" type="search" name="code" value="{{ codeFilter }}" aria-label="{{ 'code'|trans }}" title="Press Enter to filter.">
+                            <button type="button" class="stockFilterClear" aria-label="Clear {{ 'code'|trans }}" data-clear-filter="stock-code-filter">×</button>
+                        </div>
+                    </form>
+                    <div>{{ 'code'|trans }}</div>
+                </th>
                 <th scope="col">{{ 'exchange' | trans }}</th>
-                <th scope="col">{{ 'name' | trans }}</th>
+                <th scope="col">
+                    <div class="stockFilterInput">
+                        <input form="stock-filter-form" id="stock-name-filter" type="search" name="name" value="{{ nameFilter }}" aria-label="{{ 'name'|trans }}" title="Press Enter to filter.">
+                        <button type="button" class="stockFilterClear" aria-label="Clear {{ 'name'|trans }}" data-clear-filter="stock-name-filter">×</button>
+                    </div>
+                    <div>{{ 'name'|trans }}</div>
+                </th>
                 <th scope="col">{{ 'price' | trans }} {{ currencySymbol }}</th>
-                <th scope="col">{{ 'actions' | trans }}</th>
+                <th scope="col">{{ 'actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -77,4 +91,23 @@
         {% endfor %}
         </tbody>
     </table>
+    <script>
+        const stockFilterForm = document.getElementById('stock-filter-form');
+        document.querySelectorAll('.stockFilterClear').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.clearFilter);
+                input.value = '';
+                input.focus();
+                stockFilterForm.requestSubmit();
+            });
+        });
+        document.querySelectorAll('#stock-code-filter, #stock-name-filter').forEach((input) => {
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    stockFilterForm.requestSubmit();
+                }
+            });
+        });
+    </script>
 {% endblock %}

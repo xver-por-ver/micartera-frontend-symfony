@@ -45,7 +45,9 @@ final class StockController extends AbstractController
         $queryResponse = $query->byAccountsCurrency(
             $userIdentifier,
             10,
-            (int) $request->query->get('page', 0)
+            (int) $request->query->get('page', 0),
+            code: trim($request->query->get('code', '')),
+            name: trim($request->query->get('name', ''))
         );
 
         return $this->render(
@@ -53,6 +55,8 @@ final class StockController extends AbstractController
             [
                 'stocks' => $queryResponse,
                 'currencySymbol' => $query->currencySymbol,
+                'codeFilter' => trim($request->query->get('code', '')),
+                'nameFilter' => trim($request->query->get('name', '')),
             ]
         );
     }
