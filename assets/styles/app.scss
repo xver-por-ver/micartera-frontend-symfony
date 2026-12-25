@@ -4,82 +4,82 @@
 
 :root[data-theme='light'] {
     color-scheme: light;
-    --color-background: #ffffff;
-    --color-surface: #f5f6f8;
-    --color-text: #111827;
-    --color-heading: #903c99;
-    --color-link: #065bdb;
-    --color-link-hover-bg: #d2e0f7;
-    --color-muted: #595b5f;
-    --color-positive-bg: #e6f4ea;
-    --color-positive-text: #137333;
-    --color-negative-bg: #fce8e6;
-    --color-negative-text: #a50e0e;
-    --color-error-bg: #fdaeae;
-    --color-error-text: #d00000;
-    --color-success-bg: #c0fdae;
-    --color-success-text: #137333;
-    --color-menu-backdrop: #dcdcdc;
-    --color-menu-background: #f5f6f8;
-    --color-menu-link: #0a5397;
-    --color-table-border: #dddddd;
-    --color-table-header-bg: #eeeeee;
-    --color-input-border: #cccccc;
-    --color-accent: #065bdb;
+    --color-background: #f4f3ed;
+    --color-surface: #fffefa;
+    --color-text: #202b28;
+    --color-heading: #183d35;
+    --color-link: #176b58;
+    --color-link-hover-bg: #e6f0e9;
+    --color-muted: #68756e;
+    --color-positive-bg: #e2f1e8;
+    --color-positive-text: #176b49;
+    --color-negative-bg: #f8e7e2;
+    --color-negative-text: #a83e2c;
+    --color-error-bg: #f8e7e2;
+    --color-error-text: #a83e2c;
+    --color-success-bg: #e2f1e8;
+    --color-success-text: #176b49;
+    --color-menu-backdrop: #14251f;
+    --color-menu-background: #fffefa;
+    --color-menu-link: #31574b;
+    --color-table-border: #e1e4da;
+    --color-table-header-bg: #f0f2e9;
+    --color-input-border: #cbd4c8;
+    --color-accent: #bbdb55;
 }
 
 :root,
 :root[data-theme='dark'] {
     color-scheme: dark;
-    --color-background: #111827;
-    --color-surface: #1f2937;
-    --color-text: #e5e7eb;
-    --color-heading: #360086;
-    --color-link: #93c5fd;
-    --color-link-hover-bg: #1e3a5f;
-    --color-muted: #9ca3af;
-    --color-positive-bg: #052e16;
-    --color-positive-text: #86efac;
-    --color-negative-bg: #450a0a;
-    --color-negative-text: #fca5a5;
-    --color-error-bg: #450a0a;
-    --color-error-text: #fca5a5;
-    --color-success-bg: #052e16;
-    --color-success-text: #86efac;
-    --color-menu-backdrop: #030712;
-    --color-menu-background: #1f2937;
-    --color-menu-link: #93c5fd;
-    --color-table-border: #374151;
-    --color-table-header-bg: #273640;
-    --color-input-border: #4b5563;
-    --color-accent: #93c5fd;
+    --color-background: #14211e;
+    --color-surface: #1d2c27;
+    --color-text: #e9eee8;
+    --color-heading: #e5f0cf;
+    --color-link: #a9d8bd;
+    --color-link-hover-bg: #2b4137;
+    --color-muted: #a0afa5;
+    --color-positive-bg: #203d31;
+    --color-positive-text: #a4e1b8;
+    --color-negative-bg: #482c27;
+    --color-negative-text: #ffb3a1;
+    --color-error-bg: #482c27;
+    --color-error-text: #ffb3a1;
+    --color-success-bg: #203d31;
+    --color-success-text: #a4e1b8;
+    --color-menu-backdrop: #08110e;
+    --color-menu-background: #1d2c27;
+    --color-menu-link: #b6d6c3;
+    --color-table-border: #34443d;
+    --color-table-header-bg: #273a32;
+    --color-input-border: #53675c;
+    --color-accent: #bbdb55;
 }
 
 @media (prefers-color-scheme: dark) {
     :root[data-theme='os'] {
         color-scheme: dark;
-        --color-background: #111827;
-        --color-surface: #1f2937;
-        --color-text: #e5e7eb;
-        --color-heading: #360086;
-        --color-link: #93c5fd;
-        --color-link-hover-bg: #1e3a5f;
-        --color-muted: #9ca3af;
-        --color-positive-bg: #052e16;
-        --color-positive-text: #86efac;
-        --color-negative-bg: #450a0a;
-        --color-negative-text: #fca5a5;
-        --color-error-bg: #450a0a;
-        --color-error-text: #fca5a5;
-        --color-success-bg: #052e16;
-        --color-success-text: #86efac;
-        --color-menu-backdrop: #030712;
-        --color-menu-background: #1f2937;
-        --color-menu-link: #93c5fd;
-        --color-table-border: #374151;
-        --color-table-header-bg: #273640;
-        --color-input-border: #4b5563;
-        --color-accent: #93c5fd;
+        --color-background: #14211e;
+        --color-surface: #1d2c27;
+        --color-text: #e9eee8;
+        --color-heading: #e5f0cf;
+        --color-link: #a9d8bd;
+        --color-link-hover-bg: #2b4137;
+        --color-muted: #a0afa5;
+        --color-positive-bg: #203d31;
+        --color-positive-text: #a4e1b8;
+        --color-negative-bg: #482c27;
+        --color-negative-text: #ffb3a1;
+        --color-error-bg: #482c27;
+        --color-error-text: #ffb3a1;
+        --color-success-bg: #203d31;
+        --color-success-text: #a4e1b8;
+        --color-menu-backdrop: #08110e;
+        --color-menu-background: #1d2c27;
+        --color-menu-link: #b6d6c3;
+        --color-table-border: #34443d;
+        --color-table-header-bg: #273a32;
+        --color-input-border: #53675c;
+        --color-accent: #bbdb55;
     }
 
     :root[data-theme='os'] h1,
@@ -91,7 +91,6 @@
         color: #73d8c2;
     }
 }
-
 * {
     box-sizing: border-box;
 }
@@ -107,6 +106,7 @@ body {
     background: var(--color-background);
     color: var(--color-text);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -.01em;
     font-size: 15px;
     line-height: 1.55;
 }
@@ -126,13 +126,13 @@ select {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 28px clamp(16px, 4vw, 56px) 16px;
+    padding: 34px clamp(20px, 5vw, 76px) 20px;
 }
 
 .body {
     flex: 1;
     width: 100%;
-    max-width: 1440px;
+    max-width: 1280px;
     margin: 0 auto;
 }
 
@@ -142,7 +142,7 @@ select {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    max-width: 1440px;
+    max-width: 1280px;
     width: 100%;
     margin: 40px auto 0;
     padding: 16px 0 4px;
@@ -190,17 +190,17 @@ h6 {
 
 h1 {
     margin: 0 0 22px;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 650;
-    letter-spacing: -.04em;
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    font-weight: 720;
+    letter-spacing: -.055em;
     text-align: left;
 }
 
 h2 {
     margin: 30px 0 14px;
-    font-size: 1.22rem;
+    font-size: 1.3rem;
     font-weight: 620;
-    letter-spacing: -.02em;
+    letter-spacing: -.035em;
     text-align: left;
 }
 
@@ -518,3 +518,5 @@ h2 {
         transition-duration: .01ms !important;
     }
 }
+
+
