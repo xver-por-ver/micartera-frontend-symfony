@@ -8801,16 +8801,16 @@
         },
         {
             "name": "xver/micartera-domain",
-            "version": "5.0.7",
+            "version": "5.0.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/micartera-domain.git",
-                "reference": "1a2f36907c484e8225a0c6540f815d02222889bb"
+                "reference": "9128ff511406dbf3167b708e2d580ac21cd5ab42"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/micartera-domain/zipball/1a2f36907c484e8225a0c6540f815d02222889bb",
-                "reference": "1a2f36907c484e8225a0c6540f815d02222889bb",
+                "url": "https://api.github.com/repos/xver-por-ver/micartera-domain/zipball/9128ff511406dbf3167b708e2d580ac21cd5ab42",
+                "reference": "9128ff511406dbf3167b708e2d580ac21cd5ab42",
                 "shasum": ""
             },
             "require": {
@@ -8847,10 +8847,10 @@
             "description": "MiCartera Domain",
             "support": {
                 "issues": "https://github.com/xver-por-ver/micartera-domain/issues",
-                "source": "https://github.com/xver-por-ver/micartera-domain/tree/5.0.7"
+                "source": "https://github.com/xver-por-ver/micartera-domain/tree/5.0.8"
             },
-            "time": "2026-12-19T00:43:28+00:00",
-            "published-time": "2026-12-19T00:45:10+00:00"
+            "time": "2026-12-25T14:39:29+00:00",
+            "published-time": "2026-12-25T14:56:39+00:00"
         },
         {
             "name": "xver/php-app-core",
