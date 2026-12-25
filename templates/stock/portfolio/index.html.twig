@@ -122,7 +122,8 @@
                     <td>{{ portfolioPosition.datetimeutc|date('Y M d H:i:s', timezone) }}</td>
                     <td class="number">{{ date("now", timezone).diff(date(portfolioPosition.datetimeutc)).days }}</td>
                     <td>
-                        <a href="{{ path('stock_update', {'id': portfolioPosition.stock.getId()}) }}" class="actionItem">{{ portfolioPosition.stock.getId() }} - {{ portfolioPosition.stock.getExchange.getCode() }}</a> {{ portfolioPosition.stock.getName() }}
+                        {{ portfolioPosition.stock.getName() }}
+                        <a href="{{ path('stock_update', {'id': portfolioPosition.stock.getId()}) }}" class="itemCodeMini">{{ portfolioPosition.stock.getId() }} - {{ portfolioPosition.stock.getExchange.getCode() }}</a>
                     </td>
                     <td class="number">{{ include('reusables/format_number/transactionAmount.html.twig', {number: portfolioPosition.amountActionable.getValue()}) }}</td>
                     <td class="number">{{ include('reusables/format_number/stock.html.twig', {number: portfolioPosition.price.value}) }}</td>

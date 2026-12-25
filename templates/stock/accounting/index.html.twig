@@ -87,7 +87,7 @@
                 <td class="number {{ totalValueStyle }}">{{ totalValueSign }}{{ include('reusables/format_number/decimal.html.twig', {number: totalProfitPrice}) }}</td>
                 <td class="number {{ totalPercentStyle }}">
                     {{ include('reusables/format_number/decimal.html.twig', {number: accounting.getSummary().getAllTimeProfitPercentage().getValue()}) }}
-                    <svg focusable="false" viewBox="0 0 24 16">
+                    <svg aria-hidden="true" role="presentation" focusable="false" viewBox="0 0 24 16">
                         <path d="{{ totalPercentArrow }}"></path>
                     </svg>
                 </td>
@@ -105,7 +105,7 @@
                 <td class="number {{ yearValueStyle }}">{{ yearValueSign }}{{ include('reusables/format_number/decimal.html.twig', {number: yearProfitPrice}) }}</td>
                 <td class="number {{ yearPercentStyle }}">
                     {{ include('reusables/format_number/decimal.html.twig', {number: accounting.getSummary().getDisplayedYearProfitPercentage().getValue()}) }}
-                    <svg focusable="false" viewBox="0 0 24 16">
+                    <svg aria-hidden="true" role="presentation" focusable="false" viewBox="0 0 24 16">
                         <path d="{{ yearPercentArrow }}"></path>
                     </svg>
                 </td>
@@ -230,7 +230,7 @@
                 <th scope="col">
                     <div class="colSort">
                         <span>
-                            <svg focusable="false" viewBox="0 0 24 16">
+                            <svg aria-hidden="true" role="presentation" focusable="false" viewBox="0 0 24 16">
                                 <path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"></path>
                             </svg>
                         </span>
@@ -241,10 +241,10 @@
                 <th scope="col">{{ 'realizedHoldingDays'| trans }}</th>
                 <th scope="col">{{ 'stocks'| trans({'amount': 1}) }}</th>
                 <th scope="col">{{ 'shares'| trans }}</th>
-                <th scope="col">{{ 'perShare' | trans }}</th>
+                <th scope="col">{{ 'perShare' | trans({'currency': ''}) }}</th>
                 <th scope="col">{{ 'gross' | trans({'currency': ''}) }}</th>
                 <th scope="col">{{ 'expenses' | trans({'currency': ''}) }}</th>
-                <th scope="col">{{ 'perShare' | trans }}</th>
+                <th scope="col">{{ 'perShare' | trans({'currency': ''}) }}</th>
                 <th scope="col">{{ 'gross' | trans({'currency': ''}) }}</th>
                 <th scope="col">{{ 'expenses' | trans({'currency': ''}) }}</th>
                 <th scope="col">{{ 'net' | trans({'currency': currencysymbol}) }}</th>
@@ -270,7 +270,8 @@
                 <td>{{ accountingMovement.getAcquisition().datetimeutc | date('Y M d H:i:s', timezone) }}</td>
                 <td class="number">{{ date(accountingMovement.getLiquidation().datetimeutc).diff(date(accountingMovement.getAcquisition().datetimeutc)).days }}</td>
                 <td>
-                    <a href="{{ path('stock_update', {'id': accountingMovement.getLiquidation().getStock().getId()}) }}" class="actionItem">{{ accountingMovement.getLiquidation().getStock().getId() }} - {{ accountingMovement.getLiquidation().getStock().getExchange.getCode() }}</a> {{ accountingMovement.getLiquidation().getStock().getName() }}
+                    {{ accountingMovement.getLiquidation().getStock().getName() }}
+                    <a href="{{ path('stock_update', {'id': accountingMovement.getLiquidation().getStock().getId()}) }}" class="itemCodeMini">{{ accountingMovement.getLiquidation().getStock().getId() }} - {{ accountingMovement.getLiquidation().getStock().getExchange.getCode() }}</a>
                 </td>
                 <td class="number">{{ include('reusables/format_number/transactionAmount.html.twig', {number: accountingMovement.getAmount().getValue()}) }}</td>
                 <td class="number">{{ include('reusables/format_number/stock.html.twig', {number: accountingMovement.getAcquisition().getPrice().getValue()}) }}</td>
@@ -284,7 +285,7 @@
                 </td>
                 <td class="number {{ percentStyle }}">
                     {{ include('reusables/format_number/decimal.html.twig', {number: accounting.getMovementProfitPercentage(loop.index0).getValue()}) }}
-                    <svg focusable="false" viewBox="0 0 24 16">
+                    <svg aria-hidden="true" role="presentation" focusable="false" viewBox="0 0 24 16">
                         <path d="{{ percentArrow }}"></path>
                     </svg>
                 </td>
@@ -340,8 +341,8 @@
                     <th scope="col">{{ 'shares'|trans }}</th>
                     <th scope="col">{{ 'perShare'|trans({'currency': currencysymbol}) }}</th>
                     <th scope="col">{{ 'gross'|trans({'currency': currencysymbol}) }}</th>
-                    <th scope="col">{{ 'expenses'|trans({'currency': currencysymbol}) }} {{ currencysymbol }}</th>
-                    <th scope="col">{{ 'net'|trans({'currency': currencysymbol}) }} {{ currencysymbol }}</th>
+                    <th scope="col">{{ 'expenses'|trans({'currency': currencysymbol}) }}</th>
+                    <th scope="col">{{ 'net'|trans({'currency': currencysymbol}) }}</th>
                     <th scope="col">{{ 'actions'|trans }}</th>
                 </tr>
             </thead>
@@ -349,7 +350,10 @@
                 {% for cashDividend in accounting.getCashDividendSummary().getDisplayedYearDividends() %}
                     <tr>
                         <td>{{ cashDividend.getDateTimeUtc()|date('Y M d H:i:s', timezone) }}</td>
-                        <td><a href="{{ path('stock_update', {'id': cashDividend.getStock().getId()}) }}" class="actionItem">{{ cashDividend.getStock().getId() }} - {{ cashDividend.getStock().getExchange().getCode() }}</a> {{ cashDividend.getStock().getName() }}</td>
+                        <td>
+                            {{ cashDividend.getStock().getName() }}
+                            <a href="{{ path('stock_update', {'id': cashDividend.getStock().getId()}) }}" class="itemCodeMini">{{ cashDividend.getStock().getId() }} - {{ cashDividend.getStock().getExchange().getCode() }}</a>
+                        </td>
                         <td class="number">{{ include('reusables/format_number/transactionAmount.html.twig', {number: cashDividend.getAmount().getValue()}) }}</td>
                         <td class="number">{{ include('reusables/format_number/dividendPerShare.html.twig', {number: cashDividend.getDividendPerShare().getValue()}) }}</td>
                         <td class="number">{{ include('reusables/format_number/decimal.html.twig', {number: cashDividend.getTotalDividendPayment().getValue()}) }}</td>

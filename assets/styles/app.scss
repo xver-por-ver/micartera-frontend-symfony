@@ -225,6 +225,13 @@ h2 {
     color: var(--color-muted);
 }
 
+.itemCodeMini {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.7em;
+}
+
 .flash-error,
 .flash-success {
     margin: 0 0 14px;
