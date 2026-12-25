@@ -8,7 +8,10 @@ use Symfony\Component\Form\FormInterface;
 
 final class NumericStringData
 {
-    /** @return numeric-string */
+    /**
+     * @param FormInterface<*> $form
+     * @return numeric-string
+     */
     public function from(FormInterface $form, string $field): string
     {
         $value = $form->get($field)->getData();
