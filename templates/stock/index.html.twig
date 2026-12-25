@@ -26,6 +26,18 @@
     {% else %}
     <span class="disabledItem">{{ 'nextPage' | trans }}</span>
     {% endif %}
+    <form id="stock-mobile-filter-form" class="stockMobileFilter" method="get" action="{{ path('stock_list') }}">
+        <label for="stock-mobile-code">{{ 'code'|trans }}</label>
+        <div class="stockFilterInput">
+            <input id="stock-mobile-code" type="search" name="code" value="{{ codeFilter }}" title="Press Enter to filter.">
+            <button type="button" class="stockFilterClear" aria-label="Clear {{ 'code'|trans }}" data-clear-filter="stock-mobile-code">×</button>
+        </div>
+        <label for="stock-mobile-name">{{ 'name'|trans }}</label>
+        <div class="stockFilterInput">
+            <input id="stock-mobile-name" type="search" name="name" value="{{ nameFilter }}" title="Press Enter to filter.">
+            <button type="button" class="stockFilterClear" aria-label="Clear {{ 'name'|trans }}" data-clear-filter="stock-mobile-name">×</button>
+        </div>
+    </form>
     <div class="stockCards" aria-label="{{ 'stocks'|trans({'amount': 2}) }}">
         {% for stock in stocks.getCollection().toArray() %}
             <article class="stockCard">
@@ -92,20 +104,19 @@
         </tbody>
     </table>
     <script>
-        const stockFilterForm = document.getElementById('stock-filter-form');
         document.querySelectorAll('.stockFilterClear').forEach((button) => {
             button.addEventListener('click', () => {
                 const input = document.getElementById(button.dataset.clearFilter);
                 input.value = '';
                 input.focus();
-                stockFilterForm.requestSubmit();
+                input.form.requestSubmit();
             });
         });
-        document.querySelectorAll('#stock-code-filter, #stock-name-filter').forEach((input) => {
+        document.querySelectorAll('#stock-code-filter, #stock-name-filter, #stock-mobile-code, #stock-mobile-name').forEach((input) => {
             input.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
-                    stockFilterForm.requestSubmit();
+                    input.form.requestSubmit();
                 }
             });
         });
