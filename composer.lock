@@ -13423,16 +13423,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.52.0",
+            "version": "7.54.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "3faa0bb8e358d7d6ffbbbc497bf350ce1093364e"
+                "reference": "86bca4c9fdc5282531ea1d9d13f9b2ce171e2ed8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/3faa0bb8e358d7d6ffbbbc497bf350ce1093364e",
-                "reference": "3faa0bb8e358d7d6ffbbbc497bf350ce1093364e",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/86bca4c9fdc5282531ea1d9d13f9b2ce171e2ed8",
+                "reference": "86bca4c9fdc5282531ea1d9d13f9b2ce171e2ed8",
                 "shasum": ""
             },
             "require": {
@@ -13555,8 +13555,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-25T10:44:23+00:00",
-            "published-time": "2026-12-25T11:33:15+00:00"
+            "time": "2026-12-26T17:45:14+00:00",
+            "published-time": "2026-12-26T17:59:01+00:00"
         },
         {
             "name": "weirdan/doctrine-psalm-plugin",
