@@ -12,5 +12,6 @@
       "matchManagers": ["composer"],
       "postUpdateOptions": ["composerWithAll"]
     }
-  ]
+  ],
+  "separateMinorPatch": true
 }
