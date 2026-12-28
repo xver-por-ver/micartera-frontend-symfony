@@ -14,7 +14,6 @@ jobs:
     name: Load runtime versions
     runs-on: ubuntu-latest
     outputs:
-      release_php: ${{ steps.set-outputs.outputs.release_php }}
       release_mysql: ${{ steps.set-outputs.outputs.release_mysql }}
       release_node: ${{ steps.set-outputs.outputs.release_node }}
       release_opentelemetry: ${{ steps.set-outputs.outputs.release_opentelemetry }}
@@ -25,11 +24,9 @@ jobs:
       - name: Read versions.env
         id: set-outputs
         run: |
-          release_php=$(grep -E '^RELEASE_PHP=' versions.env | cut -d'=' -f2- | tr -d '\r')
           release_mysql=$(grep -E '^RELEASE_MYSQL=' versions.env | cut -d'=' -f2- | tr -d '\r')
           release_node=$(grep -E '^RELEASE_NODE=' versions.env | cut -d'=' -f2- | tr -d '\r')
           release_opentelemetry=$(grep -E '^RELEASE_OPENTELEMETRY=' versions.env | cut -d'=' -f2- | tr -d '\r')
-          echo "release_php=$release_php" >> "$GITHUB_OUTPUT"
           echo "release_mysql=$release_mysql" >> "$GITHUB_OUTPUT"
           echo "release_node=$release_node" >> "$GITHUB_OUTPUT"
           echo "release_opentelemetry=$release_opentelemetry" >> "$GITHUB_OUTPUT"
@@ -53,7 +50,6 @@ jobs:
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
 
     env:
-      RELEASE_PHP: ${{ needs.load-versions.outputs.release_php }}
       RELEASE_MYSQL: ${{ needs.load-versions.outputs.release_mysql }}
       RELEASE_NODE: ${{ needs.load-versions.outputs.release_node }}
       RELEASE_OPENTELEMETRY: ${{ needs.load-versions.outputs.release_opentelemetry }}
