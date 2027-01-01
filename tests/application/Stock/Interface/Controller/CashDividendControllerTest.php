@@ -37,9 +37,11 @@ class CashDividendControllerTest extends ApplicationTestCase
         $crawler = $this->client->click($crawler->selectLink('Record dividend')->link());
         self::assertResponseIsSuccessful();
 
+        $now = new \DateTime('now', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+
         $form = $crawler->selectButton('cash_dividend_cmdSubmit')->form();
         $this->client->submit($form, [
-            'cash_dividend[datetime]' => new \DateTime('yesterday', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
+            'cash_dividend[datetime]' => $now,
             'cash_dividend[dividendPerShare]' => '0.25',
             'cash_dividend[expenses]' => '0',
         ]);
@@ -51,7 +53,7 @@ class CashDividendControllerTest extends ApplicationTestCase
         $crawler = $this->client->request('GET', '/en_GB/cashdividend/new/CABK');
         $form = $crawler->selectButton('cash_dividend_cmdSubmit')->form();
         $this->client->submit($form, [
-            'cash_dividend[datetime]' => new \DateTime('yesterday', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
+            'cash_dividend[datetime]' => $now,
             'cash_dividend[dividendPerShare]' => '0.25',
             'cash_dividend[expenses]' => '0',
         ]);
