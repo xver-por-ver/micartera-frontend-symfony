@@ -9397,10 +9397,20 @@
                                             "$ref": "#/$defs/types/scalar"
                                         },
                                         "domains": {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            }
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/array_null_or_true",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    }
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/object_null_or_true",
+                                                    "additionalProperties": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    }
+                                                }
+                                            ]
                                         },
                                         "locales": {
                                             "anyOf": [
@@ -9422,7 +9432,17 @@
                                     },
                                     "patternProperties": {
                                         "^domain$": {
-                                            "$ref": "#/$defs/types/variable"
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/array_null_or_true",
+                                                    "items": {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    }
+                                                }
+                                            ]
                                         },
                                         "^locale$": {
                                             "anyOf": [
