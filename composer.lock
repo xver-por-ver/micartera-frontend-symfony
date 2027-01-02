@@ -8801,16 +8801,16 @@
         },
         {
             "name": "xver/micartera-domain",
-            "version": "5.1.4",
+            "version": "5.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/micartera-domain.git",
-                "reference": "30b64ce6852a4d5e059cf1e922215ceb3198a281"
+                "reference": "db16b40cecc531c08d08496d6d15b443b90d4e2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/micartera-domain/zipball/30b64ce6852a4d5e059cf1e922215ceb3198a281",
-                "reference": "30b64ce6852a4d5e059cf1e922215ceb3198a281",
+                "url": "https://api.github.com/repos/xver-por-ver/micartera-domain/zipball/db16b40cecc531c08d08496d6d15b443b90d4e2c",
+                "reference": "db16b40cecc531c08d08496d6d15b443b90d4e2c",
                 "shasum": ""
             },
             "require": {
@@ -8826,7 +8826,7 @@
                 "symfony/runtime": "^8.1",
                 "symfony/uid": "^8.1",
                 "symfony/yaml": "^8.1",
-                "xver/php-auth-core": "^3.0"
+                "xver/php-auth-core": "^3.0.12"
             },
             "require-dev": {
                 "doctrine/doctrine-fixtures-bundle": "^4.1",
@@ -8847,10 +8847,10 @@
             "description": "MiCartera Domain",
             "support": {
                 "issues": "https://github.com/xver-por-ver/micartera-domain/issues",
-                "source": "https://github.com/xver-por-ver/micartera-domain/tree/5.1.4"
+                "source": "https://github.com/xver-por-ver/micartera-domain/tree/5.1.5"
             },
-            "time": "2026-12-31T17:17:28+00:00",
-            "published-time": "2026-12-31T17:17:51+00:00"
+            "time": "2027-01-02T13:40:15+00:00",
+            "published-time": "2027-01-02T13:43:37+00:00"
         },
         {
             "name": "xver/php-app-core",
@@ -8899,16 +8899,16 @@
         },
         {
             "name": "xver/php-auth-core",
-            "version": "3.0.11",
+            "version": "3.0.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/php-auth-core.git",
-                "reference": "09312790d5d5ae0fbaa674cb548073fc2d0dfd2e"
+                "reference": "002bc6bfaa76d70aae6bf7b79f32ca291f435ca8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/09312790d5d5ae0fbaa674cb548073fc2d0dfd2e",
-                "reference": "09312790d5d5ae0fbaa674cb548073fc2d0dfd2e",
+                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/002bc6bfaa76d70aae6bf7b79f32ca291f435ca8",
+                "reference": "002bc6bfaa76d70aae6bf7b79f32ca291f435ca8",
                 "shasum": ""
             },
             "require": {
@@ -8920,7 +8920,7 @@
                 "symfony/translation": "^8.1",
                 "symfony/uid": "^8.1",
                 "symfony/validator": "^8.1",
-                "xver/php-app-core": "^2.0.0"
+                "xver/php-app-core": "^2.0.14"
             },
             "require-dev": {
                 "phpunit/phpunit": "^13.1",
@@ -8945,10 +8945,10 @@
             "description": "Provides Authentication",
             "support": {
                 "issues": "https://github.com/xver-por-ver/php-auth-core/issues",
-                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.11"
+                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.12"
             },
-            "time": "2026-12-31T15:56:34+00:00",
-            "published-time": "2026-12-31T15:56:55+00:00"
+            "time": "2027-01-02T13:01:39+00:00",
+            "published-time": "2027-01-02T13:03:34+00:00"
         }
     ],
     "packages-dev": [
